@@ -25,6 +25,8 @@ class MavenIntegration(BaseIntegration):
             )
 
         if libio_integration.is_activated():
+            # This may not work as expected, because the maven data is very incomplete as of 2026-12.
+            # https://github.com/ecosyste-ms/packages/issues/2042
             libio_integration.update_package_via_libio("maven", project_info)
 
     def generate_md_details(self, project: Dict, configuration: Dict) -> str:

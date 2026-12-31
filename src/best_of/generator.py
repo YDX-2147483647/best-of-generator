@@ -85,11 +85,11 @@ def generate_markdown(
     try:
         # Set libraries api key
         if libraries_api_key:
-            os.environ[default_config.ENV_LIBRARIES_API_KEY] = libraries_api_key
-        else:
             log.warning(
-                "No Libraries.io API key provided. "
-                "We recommend to activate the libraries.io integration by providing a valid API key from https://libraries.io/api"
+                "The Libraries.io API key is no longer needed but one is provided. "
+                "Libraries.io was shut down in 2026-11, so we have migrated to https://ecosyste.ms. "
+                "The latter is quite generous right now; even without an API key, the API rate limit is sufficient for most best-of lists. "
+                "https://en.wikipedia.org/wiki/Libraries.io"
             )
 
         if github_api_key:
