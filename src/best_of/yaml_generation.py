@@ -1,3 +1,12 @@
+"""Utilities for maintenance
+
+## Note
+
+This file is only imported by `scripts/best-of-update-utility.ipynb`. Running the best-of generator does not require this file.
+Therefore, this file has not been updated when migrating from libraries.io to ecosyste.ms in 2026-12.
+Scripts in this file are unlikely to work.
+"""
+
 import copy
 import logging
 import os

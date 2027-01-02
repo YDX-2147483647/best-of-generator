@@ -11,7 +11,7 @@ from addict import Dict
 from tqdm import tqdm
 
 from best_of import default_config, integrations, utils
-from best_of.integrations import github_integration
+from best_of.integrations import github_integration, libio_integration
 from best_of.license import get_license
 
 log = logging.getLogger(__name__)
@@ -646,6 +646,8 @@ def calc_grouped_metrics(projects: list, config: Dict) -> None:
 def collect_projects_info(
     projects: list, categories: OrderedDict, config: Dict
 ) -> list:
+    libio_integration.prefetch_packages(projects)
+    
     projects_processed = []
     unique_projects = set()
     for project in tqdm(projects):
